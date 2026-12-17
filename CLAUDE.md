@@ -11,4 +11,4 @@
   change them there first if the owner asks for a design change, then copy into `public/art.js` / `public/anim.css`.
 - Before handing over a UI change: click through it at 390 px (join, tick, bingo, errors, reduced motion).
 - Server: only via `deploy/setup-roadtripbingo.sh` (see `deploy/README.md`); never touch other apps.
-- Git: commit after each task. Push only when the owner says so (until she decides otherwise).
+- Git: commit after each task; push by yourself after each checked change, after checking the history for names, secrets and data (owner, 17.12.2026).
