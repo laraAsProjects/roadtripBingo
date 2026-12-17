@@ -4,12 +4,13 @@ Status: Claude-Notizen / Recherche, ungeprüft (17.12.2026).
 
 ## Next
 
-1. **The owner tries the first version** (local link or after going live) and gives feedback.
-2. **Real item list:** the owner decides whether to give it to Claude for a first sweep (shorter,
+1. **Real item list:** the owner decides whether to give it to Claude for a first sweep (shorter,
    better phrasing, easy/medium/hard) or to paste it herself on the admin page («Liste der Dinge»). Aim: about
    14 easy, 12 medium, 6 hard or more (2× what one card needs).
-3. **Go live** at `roadtrip-bingo.laraas.ch`: push the repo, DNS A record `roadtrip-bingo`, then
-   `deploy/setup-roadtripbingo.sh` on the server (steps in `deploy/README.md`).
+2. **Check on real phones** (not testable here): scanning the QR code, «Link kopieren», long words with the real list.
+
+Done: first version live at https://roadtrip-bingo.laraas.ch (17.12.2026); menu top right with an animal per player,
+nothing below the card; delete closed groups (17.12.2026).
 
 ## Open points (for the owner)
 
