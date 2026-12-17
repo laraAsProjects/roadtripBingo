@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#9FD8EE">
+<title>Roadtrip-Bingo: Spielleitung</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="admin">
+<div class="wrap">
+  <header>
+    <div class="logo" id="logo"></div>
+    <h1>Roadtrip-Bingo<br><span class="small mut">Spielleitung</span></h1>
+    <button class="ghost" id="logout" type="button">Abmelden</button>
+  </header>
+  <div id="top-msg"></div>
+  <section>
+    <h2>Neue Gruppe</h2>
+    <form id="newgroup" class="panel">
+      <label for="gname-in">Name (z.B. «Gäste diese Woche»)</label>
+      <div class="row" style="margin-top:8px">
+        <input id="gname-in" type="text" maxlength="60" required>
+        <button class="btn" type="submit">Erstellen</button>
+      </div>
+      <div id="newgroup-out"></div>
+    </form>
+  </section>
+  <section>
+    <h2>Gruppen</h2>
+    <div id="groups"></div>
+  </section>
+  <section>
+    <h2>Liste der Dinge</h2>
+    <div class="panel" id="items"></div>
+  </section>
+  <section>
+    <h2>Technische Probleme</h2>
+    <div id="errors"></div>
+  </section>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="/assets/art.js"></script>
+<script src="/assets/common.js"></script>
+<script src="/assets/admin.js"></script>
+</body>
+</html>

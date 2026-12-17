@@ -1,0 +1,5 @@
+# Password, groups, players and the real item list live only here (and on the server). Never commit them.
+data/
+private/
+node_modules/
+test-shots/

@@ -1,0 +1,6 @@
+{
+  "secret": "replace-with-a-long-random-string",
+  "password": "replace-with-the-admin-password",
+  "ownerName": "Name shown in error messages, e.g. 'Bitte sag es <ownerName>'",
+  "card": { "easy": 7, "medium": 6, "hard": 3, "easyLine": 4 }
+}

@@ -1,0 +1,6 @@
+data
+private
+node_modules
+.git
+test
+deploy

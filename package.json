@@ -1,0 +1,12 @@
+{
+  "name": "roadtrip-bingo",
+  "private": true,
+  "description": "Roadtrip bingo for long drives: groups with a join link, balanced 4x4 cards, an animal on every tick.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
