@@ -79,6 +79,7 @@
 
   function showJoin(problem) {
     player = null;
+    setMenu();
     const others = group.players;
     app.innerHTML = `<div class="panel card">
       <h2>Mitspielen</h2>
@@ -92,7 +93,7 @@
       </form>`}
       <div id="join-msg">${problem ? `<div class="msg bad">${esc(problem)}</div>` : ""}</div>
       ${others.length ? `<p style="margin:16px 0 0"><b>Schon dabei?</b> Tippe auf deinen Namen:</p>
-        <div class="names">${others.map((p) => `<button type="button" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join("")}</div>` : ""}
+        <div class="names">${others.map((p) => `<button type="button" data-id="${esc(p.id)}">${ava(p.id)}${esc(p.name)}</button>`).join("")}</div>` : ""}
     </div>`;
     const f = $("#join");
     if (f) f.addEventListener("submit", async (e) => {
@@ -110,6 +111,28 @@
     });
     app.querySelectorAll(".names button").forEach((b) => { b.onclick = () => loadPlayer(b.dataset.id); });
   }
+
+  // Each player gets an animal: by join order in the group, so names in one group differ (12 animals).
+  function animalOf(id) {
+    const n = RBArt.ANIMALS.length;
+    let k = group.players.findIndex((p) => p.id === id);
+    if (k < 0) { k = 0; for (const ch of String(id)) k = (k * 31 + ch.charCodeAt(0)) >>> 0; }
+    return RBArt.ANIMALS[k % n];
+  }
+  function ava(id) { return `<span class="ava">${RBArt.staticArt(animalOf(id))}</span>`; }
+
+  function setMenu() {
+    const btn = $("#menuBtn"), menu = $("#menu");
+    if (!player) { btn.hidden = true; menu.hidden = true; return; }
+    btn.hidden = false;
+    btn.innerHTML = ava(player.id);
+    btn.setAttribute("aria-label", `Menü (${player.name})`);
+    menu.innerHTML = `<div class="menu-who">${ava(player.id)}<b>${esc(player.name)}</b></div>
+      <button type="button" class="menu-item" id="switch">Nicht ${esc(player.name)}? Name wechseln</button>`;
+    btn.onclick = (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute("aria-expanded", String(!menu.hidden)); };
+    $("#switch").onclick = () => { menu.hidden = true; try { localStorage.removeItem(KEY); } catch { /* fine */ } showJoin(); };
+  }
+  document.addEventListener("click", (e) => { const m = $("#menu"); if (m && !m.hidden && !m.contains(e.target)) m.hidden = true; });
 
   function setPlayer(p) {
     player = p;
@@ -141,15 +164,13 @@
     $("#gname").textContent = group.name;
     const inLine = new Set(player.lines.flatMap((k) => LINES[k]));
     const on = new Set(player.ticked);
+    setMenu();
     app.innerHTML = `<div class="card">
-      <div class="card-head"><h2>Meine Karte</h2><span class="who">${esc(player.name)}</span></div>
+      <div class="card-head"><h2>${ava(player.id)}<span class="who">${esc(player.name)}</span></h2><span class="score${player.bingos ? " big" : ""}">${player.full ? "Volle Karte! " : ""}${player.bingos ? `${player.bingos}× Bingo!` : `${player.ticked.length} / 16`}</span></div>
       <div class="grid" role="group" aria-label="Bingokarte">${player.card.map((c, i) => `<button type="button" class="cell${inLine.has(i) ? " inline" : on.has(i) ? " on" : ""}" data-i="${i}" aria-pressed="${on.has(i)}" ${group.closed ? "disabled" : ""}><span lang="de">${esc(c.text).replace(/(\d) /g, "$1\u00a0")}</span></button>`).join("")}</div>
     </div>
-    <div class="status">${player.full ? `<span class="pill full">Volle Karte!</span>` : ""}${player.bingos ? `<span class="pill big">${player.bingos}× Bingo!</span>` : `<span class="pill">${player.ticked.length} von 16 gesehen</span>`}</div>
-    ${group.closed ? `<div class="msg warn">Diese Bingo-Runde ist vorbei. Du kannst deine Karte noch anschauen, aber nichts mehr ankreuzen.</div>` : `<p class="hint">Tippe auf ein Feld, wenn du es siehst.</p>`}
-    <div id="card-msg"></div>
-    <div class="foot"><button class="link" type="button" id="switch">Nicht ${esc(player.name)}? Name wechseln</button></div>`;
-    $("#switch").onclick = () => { try { localStorage.removeItem(KEY); } catch { /* fine */ } showJoin(); };
+    ${group.closed ? `<div class="msg warn">Diese Bingo-Runde ist vorbei. Du kannst deine Karte noch anschauen, aber nichts mehr ankreuzen.</div>` : ""}
+    <div id="card-msg"></div>`;
     app.querySelectorAll(".cell").forEach((b) => { b.onclick = () => tap(Number(b.dataset.i)); });
     fitTexts();
   }
