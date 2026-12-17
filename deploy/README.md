@@ -1,6 +1,6 @@
 # Roadtrip-Bingo on the server
 
-Status: Claude-Notizen / Recherche, ungeprüft (17.12.2026). Not run yet.
+Status: Claude-Notizen / Recherche, ungeprüft (17.12.2026). Live since 17.12.2026.
 
 Runs in the shared server setup (`~/server/`, see `/workspace/CLAUDE.md` "Server for public apps") as one more
 service `roadtripbingo` plus one Caddy block, at `https://roadtrip-bingo.<domain>`. Inside its container it listens
