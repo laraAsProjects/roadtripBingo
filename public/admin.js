@@ -54,7 +54,7 @@
               <td><button class="link" type="button" data-remove="${esc(p.id)}" data-name="${esc(p.name)}" aria-label="${esc(p.name)} entfernen">entfernen</button></td>
             </tr>`).join("")}</tbody></table>` : `<p class="mut" style="margin-top:12px">Noch niemand dabei.</p>`}
           <div class="actions">
-            ${g.closedAt ? `<button class="ghost" type="button" data-close="0">Wieder öffnen</button>` : `<button class="ghost danger" type="button" data-close="1">Gruppe schliessen</button>`}
+            ${g.closedAt ? `<button class="ghost" type="button" data-close="0">Wieder öffnen</button><button class="ghost danger" type="button" data-delete="1">Gruppe löschen</button>` : `<button class="ghost danger" type="button" data-close="1">Gruppe schliessen</button>`}
           </div>
         </div>
       </details>`;
@@ -82,6 +82,13 @@
         data = await api(`/api/admin/groups/${encodeURIComponent(g.id)}/close`, { body: { closed: closing } });
         renderGroups();
         toast(closing ? "Gruppe geschlossen." : "Gruppe wieder offen.");
+      }
+      if (b.dataset.delete) {
+        if (!confirm(`«${g.name}» ganz löschen?\n\nDie Gruppe, ihr Link und alle Karten verschwinden aus der App. Das geht nicht rückgängig.`)) return;
+        data = await api(`/api/admin/groups/${encodeURIComponent(g.id)}/delete`, { body: {} });
+        openGroups.delete(g.id);
+        renderGroups();
+        toast("Gruppe gelöscht.");
       }
       if (b.dataset.remove) {
         if (!confirm(`${b.dataset.name} aus «${g.name}» entfernen?\n\nDie Karte verschwindet aus der Gruppe (sie bleibt als Sicherung in den Daten). Die Person kann danach mit dem Link neu mitmachen.`)) return;

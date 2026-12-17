@@ -250,7 +250,7 @@ function adminOverview() {
 //   GET  /api/g/<code>          group name + players       POST /api/g/<code>/join {name}
 //   GET  /api/g/<code>/p/<id>   a player's card            POST /api/g/<code>/p/<id>/tick {i, on}
 //   admin (login cookie): GET /api/admin/overview, POST /api/admin/groups {name},
-//     POST /api/admin/groups/<id>/close {closed}, POST /api/admin/groups/<id>/players/<pid>/remove,
+//     POST /api/admin/groups/<id>/close {closed}, POST /api/admin/groups/<id>/delete (closed groups only), POST /api/admin/groups/<id>/players/<pid>/remove,
 //     GET /api/admin/groups/<id>/qr.svg, GET|PUT /api/admin/items, POST /api/admin/items/check, GET /api/admin/errors
 
 async function handle(req, res) {
@@ -371,7 +371,7 @@ async function handle(req, res) {
       save();
       return json(res, { group: { id: g.id, code: g.code } });
     }
-    m = p.match(/^\/api\/admin\/groups\/([\w-]+)\/(close|qr\.svg|players\/([\w-]+)\/remove)$/);
+    m = p.match(/^\/api\/admin\/groups\/([\w-]+)\/(close|delete|qr\.svg|players\/([\w-]+)\/remove)$/);
     if (m) {
       const g = state.groups.find((x) => x.id === m[1]);
       if (!g) return json(res, { error: "unknown_group", message: "Diese Gruppe gibt es nicht." }, 404);
@@ -382,6 +382,16 @@ async function handle(req, res) {
         const body = await readJson(req).catch(() => null);
         if (!body || typeof body.closed !== "boolean") return fail(res, 400, "bad_request");
         g.closedAt = body.closed ? new Date().toISOString() : null;
+        save();
+        return json(res, adminOverview());
+      }
+      if (m[2] === "delete" && req.method === "POST") {
+        if (!g.closedAt) return json(res, { error: "not_closed", message: "Bitte die Gruppe zuerst schliessen, dann kannst du sie löschen." }, 409);
+        // a copy stays in backups/ as a safety net, then the group is gone from the app
+        fs.mkdirSync(BACKUP_DIR, { recursive: true });
+        const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+        writeAtomic(path.join(BACKUP_DIR, `deleted-group-${stamp}-${g.id}.json`), g);
+        state.groups = state.groups.filter((x) => x.id !== g.id);
         save();
         return json(res, adminOverview());
       }

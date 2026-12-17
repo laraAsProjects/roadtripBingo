@@ -241,3 +241,20 @@ test("pages: start, player, admin login, assets", async () => {
   assert.strictEqual((await call("/assets/fonts/nunito-latin-800-normal.woff2", { raw: true })).status, 200);
   assert.strictEqual((await call("/api/info")).j.ownerName, "Testperson");
 });
+
+test("delete group: only when closed, copy kept in backups, link then unknown", async () => {
+  let r = await call("/api/admin/groups", { body: { name: "Zum Löschen" }, auth: true });
+  const { id, code: c } = r.j.group;
+  await call(`/api/g/${c}/join`, { body: { name: "Eva" } });
+  r = await call(`/api/admin/groups/${id}/delete`, { body: {}, auth: true });
+  assert.strictEqual(r.status, 409);
+  await call(`/api/admin/groups/${id}/close`, { body: { closed: true }, auth: true });
+  r = await call(`/api/admin/groups/${id}/delete`, { body: {}, auth: true });
+  assert.strictEqual(r.status, 200);
+  assert.ok(!r.j.groups.some((g) => g.id === id));
+  assert.ok(fs.readdirSync(path.join(dataDir, "backups")).some((f) => f.startsWith("deleted-group-") && f.endsWith(`${id}.json`)));
+  r = await call(`/api/g/${c}`);
+  assert.strictEqual(r.status, 404);
+  r = await call(`/api/admin/groups/${id}/delete`, { body: {} });
+  assert.strictEqual(r.status, 401);
+});
