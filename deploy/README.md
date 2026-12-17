@@ -1,8 +1,8 @@
 # Roadtrip-Bingo on the server
 
-Status: Claude-Notizen / Recherche, ungeprüft (17.12.2026). Live since 17.12.2026.
+Status: in use since 17.12.2026.
 
-Runs in the shared server setup (`~/server/`, see `/workspace/CLAUDE.md` "Server for public apps") as one more
+Runs in a shared server setup (`~/server/`: Docker Compose + Caddy, several apps) as one more
 service `roadtripbingo` plus one Caddy block, at `https://roadtrip-bingo.<domain>`. Inside its container it listens
 on port 3000 like the other apps; only Caddy talks to it, so no port is opened on the server. Everything is done by
 `setup-roadtripbingo.sh`; it is safe to run again (backups first, stops with a message, never deletes).
